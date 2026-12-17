@@ -186,6 +186,7 @@ s = s.replace('/* End XCBuildConfiguration section */',
 \t\t\t\tCURRENT_PROJECT_VERSION = 1;
 \t\t\t\t
 \t\t\t\tINFOPLIST_FILE = CarWidget/Info.plist;
+				GENERATE_INFOPLIST_FILE = NO;
 \t\t\t\tIPHONEOS_DEPLOYMENT_TARGET = 14.0;
 \t\t\t\tLD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @executable_path/../../Frameworks";
 \t\t\t\tMARKETING_VERSION = 1.0;
@@ -206,6 +207,7 @@ s = s.replace('/* End XCBuildConfiguration section */',
 \t\t\t\tCURRENT_PROJECT_VERSION = 1;
 \t\t\t\t
 \t\t\t\tINFOPLIST_FILE = CarWidget/Info.plist;
+				GENERATE_INFOPLIST_FILE = NO;
 \t\t\t\tIPHONEOS_DEPLOYMENT_TARGET = 14.0;
 \t\t\t\tLD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @executable_path/../../Frameworks";
 \t\t\t\tMARKETING_VERSION = 1.0;
