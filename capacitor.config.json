@@ -1,0 +1,16 @@
+{
+  "appId": "fun.bluelyk.carshell",
+  "appName": "车况网关",
+  "webDir": "public",
+  "plugins": {
+    "CapacitorHttp": {
+      "enabled": true
+    }
+  },
+  "android": {
+    "allowMixedContent": true
+  },
+  "ios": {
+    "contentInset": "always"
+  }
+}

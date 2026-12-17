@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">车况网关</string>
+    <string name="title_activity_main">车况网关</string>
+    <string name="package_name">fun.bluelyk.carshell</string>
+    <string name="custom_url_scheme">fun.bluelyk.carshell</string>
+</resources>

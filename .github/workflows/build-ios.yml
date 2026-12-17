@@ -1,0 +1,64 @@
+name: Build iOS IPA (unsigned)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: macos-14
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Inject API config
+        env:
+          API_ORIGIN: ${{ vars.API_ORIGIN || 'https://bluelyk.fun' }}
+          API_TOKEN: ${{ secrets.API_TOKEN }}
+        run: node scripts/inject-config.js
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Install CocoaPods
+        run: |
+          gem install cocoapods --no-document
+
+      - name: Sync Capacitor
+        run: npx cap sync ios
+
+      - name: Pod install
+        working-directory: ios/App
+        run: pod install --repo-update
+
+      - name: Build unsigned IPA
+        working-directory: ios/App
+        run: |
+          mkdir -p build
+          xcodebuild -workspace App.xcworkspace \
+            -scheme App \
+            -configuration Release \
+            -sdk iphoneos \
+            -derivedDataPath build/DerivedData \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            archive -archivePath build/App.xcarchive
+          mkdir -p build/IPA/Payload
+          cp -R build/App.xcarchive/Products/Applications/App.app build/IPA/Payload/
+          cd build/IPA
+          zip -qry ../../App-unsigned.ipa Payload
+
+      - name: Upload IPA
+        uses: actions/upload-artifact@v4
+        with:
+          name: car-shell-ipa-unsigned
+          path: ios/App/App-unsigned.ipa
+          if-no-files-found: error

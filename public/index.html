@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#0d0d0f" />
+<title>我的爱车</title>
+<link rel="stylesheet" href="./app.css" />
+</head>
+<body>
+<div id="app" class="phone">
+
+  <!-- ================= 爱车页 ================= -->
+  <section class="page" id="page-car">
+    <header class="topbar">
+      <h1>我的爱车</h1>
+      <div class="top-actions">
+        <button class="icon-btn" aria-label="通知" data-toast="暂无新通知">
+          <svg viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0-6 6v4l-2 3h16l-2-3V9a6 6 0 0 0-6-6zM9.5 20a2.5 2.5 0 0 0 5 0"/></svg>
+        </button>
+        <button class="icon-btn" aria-label="菜单" data-toast="更多功能开发中">
+          <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- 上半部分：续航 + 车图（保持原样） -->
+    <div class="hero">
+      <div class="range-line">
+        <span class="range-num" id="rangeNum">--</span>
+        <span class="range-unit">km</span>
+      </div>
+      <div class="soc-bar"><i id="socFill" style="width:0%"></i></div>
+      <div class="soc-meta">
+        <span id="socText">--%</span>
+      </div>
+      <div class="update-line">
+        <svg viewBox="0 0 24 24"><path d="M12 8v4l3 2"/><circle cx="12" cy="12" r="9"/></svg>
+        <span id="updateText">更新于 -- | --</span>
+      </div>
+      <div class="car-stage">
+        <img src="./assets/car-top.png" alt="车辆图片" />
+      </div>
+    </div>
+
+    <!-- 下半部分：四宫格信息 -->
+    <div class="grid4" id="grid4">
+      <!-- 1 总里程 + 电瓶电压 -->
+      <div class="box box-odometer">
+        <div class="box-title">里程与电瓶</div>
+        <div class="odometer-main"><b id="odometerNum">--</b><span>km</span></div>
+        <div class="odometer-sub">总里程</div>
+        <div class="box-split">
+          <div>
+            <div class="kv"><span>电瓶电压</span></div>
+            <div class="big-val"><b id="batteryVolt">--</b><span>V</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2 四轮胎压 -->
+      <div class="box box-tyres">
+        <div class="box-title">轮胎胎压 <span class="unit-tag">kPa</span></div>
+        <div class="tyre-grid">
+          <div class="tyre"><span class="tyre-pos">左前</span><b id="tyreFL">--</b></div>
+          <div class="tyre"><span class="tyre-pos">右前</span><b id="tyreFR">--</b></div>
+          <div class="tyre"><span class="tyre-pos">左后</span><b id="tyreRL">--</b></div>
+          <div class="tyre"><span class="tyre-pos">右后</span><b id="tyreRR">--</b></div>
+        </div>
+      </div>
+
+      <!-- 3 车门 / 车锁 / 车窗 -->
+      <div class="box box-body">
+        <div class="box-title">车门 · 车锁 · 车窗</div>
+        <div class="body-rows">
+          <div class="body-row">
+            <span class="body-label">车门</span>
+            <span class="body-val" id="doorText">--</span>
+          </div>
+          <div class="body-row">
+            <span class="body-label">车锁</span>
+            <span class="body-val" id="lockText">--</span>
+          </div>
+          <div class="body-row">
+            <span class="body-label">车窗</span>
+            <span class="body-val" id="windowText">--</span>
+          </div>
+          <div class="body-row">
+            <span class="body-label">后备箱 / 引擎盖</span>
+            <span class="body-val" id="trunkText">--</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4 能耗与行程 -->
+      <div class="box box-trip">
+        <div class="box-title">能耗与行程</div>
+        <div class="trip-rows">
+          <div class="trip-row"><span>平均油耗</span><b id="avgFuel">--</b><small>L/100km</small></div>
+          <div class="trip-row"><span>平均车速</span><b id="avgSpeed">--</b><small>km/h</small></div>
+          <div class="trip-row"><span>本次行程</span><b id="trip1">--</b></div>
+          <div class="trip-row"><span>长期行程</span><b id="trip2">--</b></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-note" id="qualityNote">车况快照 · --</div>
+  </section>
+
+  <!-- ================= 我的页 ================= -->
+  <section class="page" id="page-me" hidden>
+    <header class="topbar">
+      <h1>我的</h1>
+    </header>
+    <div class="me-scroll">
+      <div class="profile-card">
+        <div class="avatar"><svg viewBox="0 0 24 24"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 20c0-4 3.5-6 8-6s8 2 8 6"/></svg></div>
+        <div class="profile-info">
+          <div class="profile-name" id="meVehicle">--</div>
+          <div class="profile-sub" id="mePlate">--</div>
+        </div>
+      </div>
+
+      <div class="me-section-title">车辆概览</div>
+      <div class="stat-grid">
+        <div class="stat"><span>续航里程</span><b id="meRange">--</b><small>km</small></div>
+        <div class="stat"><span>总里程</span><b id="meOdo">--</b><small>km</small></div>
+        <div class="stat"><span>燃油液位</span><b id="meFuel">--</b><small>%</small></div>
+        <div class="stat"><span>电瓶电压</span><b id="meVolt">--</b><small>V</small></div>
+      </div>
+
+      <div class="me-section-title">保养提醒</div>
+      <div class="info-card">
+        <div class="info-row"><span>距下次保养</span><b id="meServiceDays">--</b></div>
+        <div class="info-row"><span>保养剩余里程</span><b id="meServiceKm">--</b></div>
+      </div>
+
+      <div class="me-section-title">动力与车况</div>
+      <div class="info-card">
+        <div class="info-row"><span>发动机状态</span><b id="meEngine">--</b></div>
+        <div class="info-row"><span>当前车速</span><b id="meSpeed">--</b></div>
+        <div class="info-row"><span>冷却液温度</span><b id="meCoolant">--</b></div>
+        <div class="info-row"><span>驻车制动</span><b id="meBrake">--</b></div>
+      </div>
+
+      <div class="me-section-title">车内环境</div>
+      <div class="info-card">
+        <div class="info-row"><span>车内 PM2.5</span><b id="mePm25">--</b></div>
+        <div class="info-row"><span>车内温度</span><b id="meTemp">--</b></div>
+        <div class="info-row"><span>远程空调</span><b id="meClimate">--</b></div>
+      </div>
+
+      <div class="me-section-title">车身与告警</div>
+      <div class="info-card">
+        <div class="info-row"><span>天窗</span><b id="meSunroof">--</b></div>
+        <div class="info-row"><span>胎压告警</span><b id="meTyreAlert">--</b></div>
+        <div class="info-row"><span>机油 / 刹车油</span><b id="meFluids">--</b></div>
+      </div>
+
+      <div class="me-section-title">历史快照</div>
+      <div class="info-card" id="meHistory"><div class="info-row muted">暂无历史数据</div></div>
+
+      <div class="me-foot">
+        <button class="refresh-btn" id="refreshBtn">刷新车况</button>
+        <p id="syncAt">数据来自车况网关</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 底部导航（仅爱车 / 我的） ================= -->
+  <nav class="tabbar">
+    <button class="tab active" data-page="car">
+      <svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>
+      <span>爱车</span>
+    </button>
+    <button class="tab" data-page="me">
+      <svg viewBox="0 0 24 24"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 20c0-4 3.5-6 8-6s8 2 8 6"/></svg>
+      <span>我的</span>
+    </button>
+  </nav>
+
+  <div class="toast" id="toast"></div>
+</div>
+<script src="./config.js"></script>
+<script src="./app.js"></script>
+</body>
+</html>
