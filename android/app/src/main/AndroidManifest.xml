@@ -27,7 +27,7 @@
         <receiver
             android:name=".widget.CarWidgetProvider"
             android:label="车况速览"
-            android:exported="false">
+            android:exported="true">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
                 <action android:name="fun.bluelyk.carshell.widget.REFRESH" />
