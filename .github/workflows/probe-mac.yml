@@ -1,0 +1,11 @@
+name: Mac Probe
+on:
+  repository_dispatch:
+    types: [probe-mac]
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: macos-latest
+    steps:
+      - run: sw_vers
