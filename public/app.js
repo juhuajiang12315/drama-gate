@@ -30,7 +30,7 @@
     return digit !== undefined ? num.toFixed(digit) : String(num);
   }
   function setText(id, t) { var el = document.getElementById(id); if (el) el.textContent = t; }
-  function pressure(v) { return v === null || v === undefined ? '--' : fmt(Math.round(Number(v))); }
+  function pressure(v) { return v === null || v === undefined || v === '' ? '--' : fmt(v, 1); }
 
   function observedText(iso) {
     if (!iso) return '--';
@@ -90,11 +90,12 @@
     setText('odometerNum', fmt(val(m.odometer_km), 0));
     setText('batteryVolt', fmt(val(m.battery_voltage), 1));
 
-    // 盒2 胎压
-    setText('tyreFL', pressure(val(t.front_left) && val(t.front_left.pressure)));
-    setText('tyreFR', pressure(val(t.front_right) && val(t.front_right.pressure)));
-    setText('tyreRL', pressure(val(t.rear_left) && val(t.rear_left.pressure)));
-    setText('tyreRR', pressure(val(t.rear_right) && val(t.rear_right.pressure)));
+    // 盒2 胎压：结构是 tyres.<轮位>.pressure.value
+    function tyreVal(obj) { return obj && obj.pressure ? val(obj.pressure) : null; }
+    setText('tyreFL', pressure(tyreVal(t.front_left)));
+    setText('tyreFR', pressure(tyreVal(t.front_right)));
+    setText('tyreRL', pressure(tyreVal(t.rear_left)));
+    setText('tyreRR', pressure(tyreVal(t.rear_right)));
 
     // 盒3 车门/锁/窗
     var doorKeys = ['front_left', 'front_right', 'rear_left', 'rear_right'];

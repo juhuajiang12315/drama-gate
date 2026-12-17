@@ -4,4 +4,5 @@
     <string name="title_activity_main">车况网关</string>
     <string name="package_name">fun.bluelyk.carshell</string>
     <string name="custom_url_scheme">fun.bluelyk.carshell</string>
+    <string name="widget_desc">油量、续航、电瓶电压速览</string>
 </resources>
