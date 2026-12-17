@@ -150,7 +150,6 @@
 			buildRules = (
 			);
 			dependencies = (
-				AA0000000000000000000011 /* PBXTargetDependency */,
 			);
 			name = CarWidgetExtension;
 			productName = CarWidget;
