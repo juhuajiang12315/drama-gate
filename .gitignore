@@ -8,3 +8,5 @@ ios/App/App.xcworkspace/xcuserdata/
 *.log
 
 config.local.json
+
+joblog.txt
