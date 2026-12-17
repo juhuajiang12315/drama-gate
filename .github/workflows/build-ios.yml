@@ -21,11 +21,13 @@ jobs:
         with:
           node-version: '20'
 
-      - name: Inject API config from dispatch payload
+      - name: Inject API config + widget token
         env:
           API_ORIGIN: ${{ github.event.client_payload.api_origin || 'https://bluelyk.fun' }}
           API_TOKEN: ${{ github.event.client_payload.api_token }}
-        run: node scripts/inject-config.js
+        run: |
+          node scripts/inject-config.js
+          node scripts/inject-ios-widget-token.js
 
       - name: Install dependencies
         run: npm ci
@@ -36,25 +38,44 @@ jobs:
       - name: Sync Capacitor
         run: npx cap sync ios
 
+      - name: Ensure widget target in project
+        run: python3 scripts/add-ios-widget.py
+
       - name: Pod install
         working-directory: ios/App
         run: pod install --repo-update
 
-      - name: Build unsigned IPA
+      - name: Build unsigned IPA (App + Widget)
         working-directory: ios/App
         run: |
+          set -e
           mkdir -p build
+          COMMON="CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="
+          # 1) 构建主 App
           xcodebuild -workspace App.xcworkspace \
             -scheme App \
             -configuration Release \
             -sdk iphoneos \
             -derivedDataPath build/DerivedData \
-            CODE_SIGNING_ALLOWED=NO \
-            CODE_SIGNING_REQUIRED=NO \
-            CODE_SIGN_IDENTITY="" \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
             archive -archivePath build/App.xcarchive
+          APPPATH="build/App.xcarchive/Products/Applications/App.app"
+          # 2) 构建 Widget Extension（独立 target）
+          xcodebuild -workspace App.xcworkspace \
+            -target CarWidgetExtension \
+            -configuration Release \
+            -sdk iphoneos \
+            -derivedDataPath build/DerivedDataWidget \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
+            build
+          APPEX=$(find build/DerivedDataWidget -name "CarWidget.appex" -type d | head -1)
+          echo "appex=$APPEX"
+          # 3) 把 appex 塞进 App.app/PlugIns
+          mkdir -p "$APPPATH/PlugIns"
+          cp -R "$APPEX" "$APPPATH/PlugIns/"
+          # 4) 打包 IPA
           mkdir -p build/IPA/Payload
-          cp -R build/App.xcarchive/Products/Applications/App.app build/IPA/Payload/
+          cp -R "$APPPATH" build/IPA/Payload/
           cd build/IPA
           zip -qry ../../App-unsigned.ipa Payload
 
