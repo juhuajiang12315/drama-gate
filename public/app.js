@@ -63,20 +63,22 @@
     var tr = data.trip || {};
     var a = data.alerts || {};
 
-    // 上半
+    // 上半：续航 / 油量 / 刷新时间，全部实时来自 API
+    var TANK_L = 50; // 油箱容积 50 升
     var range = val(m.total_range_km);
     setText('rangeNum', range === null ? '--' : fmt(range, 0));
-    // 百分比：优先 SOC/油量百分比；接口不可用时退回燃油液位 fuel_level（raw）
-    var pct = val(m.soc);
-    if (pct === null) pct = val(m.fuel_percent);
-    if (pct === null) pct = val(m.fuel_level);
-    if (pct !== null) {
+    // fuel_level 是剩余油量（升），不是百分比；按油箱 50L 换算
+    var fuelL = val(m.fuel_level);
+    var pct = fuelL === null ? val(m.soc) : (Number(fuelL) / TANK_L * 100);
+    if (pct !== null && pct !== undefined) {
       var pv = Math.max(0, Math.min(100, Number(pct)));
-      setText('socText', (Number.isInteger(pv) ? pv : Math.round(pv)) + '%');
+      setText('socText', Math.round(pv) + '%');
+      setText('fuelLiter', fuelL === null ? '' : fmt(fuelL, 1) + 'L / ' + TANK_L + 'L');
       var fill = document.getElementById('socFill');
       if (fill) fill.style.width = pv + '%';
     } else {
       setText('socText', '--%');
+      setText('fuelLiter', '');
       var fill2 = document.getElementById('socFill');
       if (fill2) fill2.style.width = '0%';
     }
@@ -132,7 +134,7 @@
     setText('meRange', fmt(val(m.total_range_km), 0));
     setText('meOdo', fmt(val(m.odometer_km), 0));
     var fuel = val(m.fuel_level);
-    setText('meFuel', fuel === null ? '--' : fmt(fuel, 1));
+    setText('meFuel', fuel === null ? '--' : Math.round(Number(fuel) / 50 * 100));
     setText('meVolt', fmt(val(m.battery_voltage), 1));
 
     var days = val(m.days_to_service);

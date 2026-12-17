@@ -23,22 +23,15 @@ body{
 .icon-btn{ width:30px; height:30px; background:none; border:none; cursor:pointer; }
 .icon-btn svg{ width:22px; height:22px; fill:none; stroke:#cfcfd4; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
 
-/* 上半部分：完全照抄原图 */
-.hero-shot{ position:relative; width:100%; line-height:0; background:#111114; }
-.hero-shot img{ width:100%; height:auto; display:block; }
-.hot-icon{ position:absolute; background:transparent; border:none; cursor:pointer; }
-/* 图标热区：原图 422x411，铃铛约 x=316,菜单约 x=372,y=25 */
-.hot-bell{ top:3%; right:11%; width:9%; height:9%; }
-.hot-menu{ top:3%; right:3%; width:9%; height:9%; }
-
-/* 上半部分 hero（旧，保留给可能的回退） */
+/* 上半部分 hero：UI 比例照抄参考图，数据动态 */
 .hero{ padding:4px 20px 0; }
 .range-line{ display:flex; align-items:baseline; gap:8px; }
 .range-num{ font-size:76px; font-weight:300; line-height:1; letter-spacing:-3px; }
 .range-unit{ font-size:20px; color:var(--txt); font-weight:400; }
 .soc-bar{ height:4px; background:#3a3a40; border-radius:4px; margin-top:14px; overflow:hidden; }
 .soc-bar i{ display:block; height:100%; background:linear-gradient(90deg,#2f7bff,#4aa3ff); border-radius:4px; transition:width .8s ease; }
-.soc-meta{ margin-top:7px; font-size:13px; color:var(--txt); }
+.soc-meta{ margin-top:7px; font-size:13px; color:var(--txt); display:flex; align-items:center; gap:10px; }
+.fuel-liter{ color:var(--sub); font-size:12px; }
 .update-line{ display:flex; align-items:center; gap:6px; margin-top:9px; color:var(--sub); font-size:12px; }
 .update-line svg{ width:14px; height:14px; fill:none; stroke:var(--sub); stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
 .car-stage{ margin-top:6px; position:relative; display:flex; align-items:center; justify-content:center; }
