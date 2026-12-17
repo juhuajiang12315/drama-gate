@@ -60,15 +60,14 @@ jobs:
             CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
             archive -archivePath build/App.xcarchive
           APPPATH="build/App.xcarchive/Products/Applications/App.app"
-          # 2) 构建 Widget Extension（独立 target）
-          xcodebuild -workspace App.xcworkspace \
+          # 2) 构建 Widget Extension（独立 target，用 project 而非 workspace）
+          xcodebuild -project App.xcodeproj \
             -target CarWidgetExtension \
             -configuration Release \
             -sdk iphoneos \
-            -derivedDataPath build/DerivedDataWidget \
             CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
             build
-          APPEX=$(find build/DerivedDataWidget -name "CarWidget.appex" -type d | head -1)
+          APPEX=$(find ~/Library/Developer/Xcode/DerivedData -name "CarWidget.appex" -type d | head -1)
           echo "appex=$APPEX"
           # 3) 把 appex 塞进 App.app/PlugIns
           mkdir -p "$APPPATH/PlugIns"
