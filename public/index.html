@@ -12,35 +12,11 @@
 
   <!-- ================= 爱车页 ================= -->
   <section class="page" id="page-car">
-    <header class="topbar">
-      <h1>我的爱车</h1>
-      <div class="top-actions">
-        <button class="icon-btn" aria-label="通知" data-toast="暂无新通知">
-          <svg viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0-6 6v4l-2 3h16l-2-3V9a6 6 0 0 0-6-6zM9.5 20a2.5 2.5 0 0 0 5 0"/></svg>
-        </button>
-        <button class="icon-btn" aria-label="菜单" data-toast="更多功能开发中">
-          <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-        </button>
-      </div>
-    </header>
-
-    <!-- 上半部分：续航 + 车图（保持原样） -->
-    <div class="hero">
-      <div class="range-line">
-        <span class="range-num" id="rangeNum">--</span>
-        <span class="range-unit">km</span>
-      </div>
-      <div class="soc-bar"><i id="socFill" style="width:0%"></i></div>
-      <div class="soc-meta">
-        <span id="socText">--%</span>
-      </div>
-      <div class="update-line">
-        <svg viewBox="0 0 24 24"><path d="M12 8v4l3 2"/><circle cx="12" cy="12" r="9"/></svg>
-        <span id="updateText">更新于 -- | --</span>
-      </div>
-      <div class="car-stage">
-        <img src="./assets/car.png" alt="车辆图片" />
-      </div>
+    <!-- 上半部分：完全照抄原图（含标题/图标/续航/进度条/车） -->
+    <div class="hero-shot">
+      <img src="./assets/hero.png" alt="我的爱车" />
+      <button class="hot-icon hot-bell" aria-label="通知" data-toast="暂无新通知"></button>
+      <button class="hot-icon hot-menu" aria-label="菜单" data-toast="更多功能开发中"></button>
     </div>
 
     <!-- 下半部分：四宫格信息 -->

@@ -73,10 +73,12 @@
     if (pct !== null) {
       var pv = Math.max(0, Math.min(100, Number(pct)));
       setText('socText', (Number.isInteger(pv) ? pv : Math.round(pv)) + '%');
-      document.getElementById('socFill').style.width = pv + '%';
+      var fill = document.getElementById('socFill');
+      if (fill) fill.style.width = pv + '%';
     } else {
       setText('socText', '--%');
-      document.getElementById('socFill').style.width = '0%';
+      var fill2 = document.getElementById('socFill');
+      if (fill2) fill2.style.width = '0%';
     }
     var obs = data.timestamps && data.timestamps.observed_at;
     var parked = (val(p.speed) === null) ? '' : (Number(val(p.speed)) === 0 ? ' | 已驻车' : ' | 行驶中');
