@@ -8,6 +8,13 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
 
     func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
         // Override point for customization after application launch.
+        // 状态栏深色背景 + 白色文字，与页面统一
+        if #available(iOS 13.0, *) {
+            let statusBar = UIView(frame: UIApplication.shared.windows.first?.windowScene?.statusBarManager?.statusBarFrame ?? .zero)
+            statusBar.backgroundColor = UIColor(red: 0.051, green: 0.051, blue: 0.059, alpha: 1.0) // #0D0D0F
+            statusBar.tag = 999
+            UIApplication.shared.windows.first?.addSubview(statusBar)
+        }
         return true
     }
 
