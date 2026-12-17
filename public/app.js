@@ -66,12 +66,17 @@
     // 上半
     var range = val(m.total_range_km);
     setText('rangeNum', range === null ? '--' : fmt(range, 0));
-    var soc = val(m.soc) || val(m.fuel_percent);
-    if (soc !== null) {
-      setText('socText', fmt(soc, 0) + '%');
-      document.getElementById('socFill').style.width = Math.max(0, Math.min(100, Number(soc))) + '%';
+    // 百分比：优先 SOC/油量百分比；接口不可用时退回燃油液位 fuel_level（raw）
+    var pct = val(m.soc);
+    if (pct === null) pct = val(m.fuel_percent);
+    if (pct === null) pct = val(m.fuel_level);
+    if (pct !== null) {
+      var pv = Math.max(0, Math.min(100, Number(pct)));
+      setText('socText', (Number.isInteger(pv) ? pv : Math.round(pv)) + '%');
+      document.getElementById('socFill').style.width = pv + '%';
     } else {
       setText('socText', '--%');
+      document.getElementById('socFill').style.width = '0%';
     }
     var obs = data.timestamps && data.timestamps.observed_at;
     var parked = (val(p.speed) === null) ? '' : (Number(val(p.speed)) === 0 ? ' | 已驻车' : ' | 行驶中');

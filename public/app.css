@@ -32,11 +32,9 @@ body{
 .soc-meta{ margin-top:7px; font-size:13px; color:var(--txt); }
 .update-line{ display:flex; align-items:center; gap:6px; margin-top:9px; color:var(--sub); font-size:12px; }
 .update-line svg{ width:14px; height:14px; fill:none; stroke:var(--sub); stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
-.car-stage{ height:235px; margin-top:2px; overflow:hidden; position:relative; }
+.car-stage{ margin-top:6px; position:relative; display:flex; align-items:center; justify-content:center; }
 .car-stage img{
-  width:100%; display:block;
-  /* 截图中车图位于 y≈180~415，用负 margin 裁出纯车图区域 */
-  margin-top:-183px;
+  width:100%; display:block; object-fit:contain;
 }
 
 /* 四宫格 */
