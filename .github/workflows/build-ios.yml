@@ -9,7 +9,7 @@ permissions:
 
 jobs:
   build:
-    runs-on: macos-14
+    runs-on: macos-latest
     steps:
       - name: Checkout carshell-build branch
         uses: actions/checkout@v4
